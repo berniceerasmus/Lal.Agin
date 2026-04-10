@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Homework — Lal Agin | Teacher Benny 🌼</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red:#FF5757;--orange:#FF8C42;--yellow:#FFD166;--green:#06D6A0;
+      --blue:#4D96FF;--indigo:#7B5EA7;--purple:#C77DFF;--pink:#FF6EC7;
+      --bg:#FFF8F0;--card:#FFFFFF;--text:#1E1E2E;--text-light:#6B6B8A;
+      --border:#EEEEF5;--radius:22px;
+      --shadow:0 6px 28px rgba(0,0,0,.07);--shadow-hover:0 14px 44px rgba(0,0,0,.13);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+
+    /* ── SCORE BAR ── */
+    .score-bar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
+      padding:10px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+      box-shadow:0 2px 16px rgba(0,0,0,.08);border-bottom:3px solid transparent;
+      border-image:linear-gradient(90deg,#FF5757,#FF8C42,#FFD166,#06D6A0,#4D96FF,#C77DFF,#FF6EC7) 1;}
+    .score-pts-label{font-size:.75rem;font-weight:800;color:var(--text-light);text-transform:uppercase;letter-spacing:.8px;}
+    .score-pts-value{font-family:'Fredoka One',cursive;font-size:1.5rem;background:linear-gradient(135deg,var(--orange),var(--red));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .progress-wrap{flex:1;max-width:280px;}
+    .progress-label{font-size:.72rem;font-weight:800;color:var(--text-light);text-align:center;margin-bottom:4px;}
+    .progress-track{height:11px;background:#F0EFF8;border-radius:10px;overflow:hidden;}
+    .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#FF5757,#FF8C42,#FFD166,#06D6A0,#4D96FF,#C77DFF);
+      border-radius:10px;transition:width .6s cubic-bezier(.34,1.56,.64,1);}
+    .bar-btns{display:flex;gap:8px;}
+    .btn-save,.btn-reset{padding:7px 18px;border:none;border-radius:50px;font-family:'Nunito',sans-serif;
+      font-weight:800;font-size:.82rem;cursor:pointer;transition:all .2s;white-space:nowrap;}
+    .btn-save{background:linear-gradient(135deg,var(--green),#04B888);color:#fff;}
+    .btn-reset{background:#FFF0F0;color:var(--red);border:2px solid #FFD0D0;}
+    .btn-save:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(6,214,160,.4);}
+    .btn-reset:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(255,87,87,.2);}
+
+    /* ── HERO ── */
+    .hero{background:linear-gradient(135deg,#FF5757 0%,#FF8C42 16%,#FFD166 32%,#06D6A0 48%,#4D96FF 64%,#7B5EA7 80%,#FF6EC7 100%);
+      padding:64px 40px 56px;text-align:center;position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.1);}
+    .hero-inner{position:relative;z-index:1;}
+    .hero-badge{display:inline-block;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.5);
+      color:white;padding:5px 20px;border-radius:50px;font-size:.83rem;font-weight:800;
+      letter-spacing:1.2px;text-transform:uppercase;margin-bottom:18px;}
+    .hero h1{font-family:'Fredoka One',cursive;font-size:3.8rem;color:white;
+      text-shadow:0 4px 24px rgba(0,0,0,.18);margin-bottom:10px;line-height:1.1;}
+    .hero-subtitle{color:rgba(255,255,255,.92);font-size:1.15rem;font-weight:700;margin-bottom:22px;}
+    .hero-topics{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:22px;}
+    .topic-chip{background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.42);
+      color:white;padding:6px 18px;border-radius:50px;font-size:.88rem;font-weight:800;}
+    .hero-student{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.22);
+      border:2px solid rgba(255,255,255,.42);border-radius:50px;padding:8px 22px;color:white;font-weight:800;}
+    .hero-avatar{width:38px;height:38px;background:rgba(255,255,255,.28);border-radius:50%;
+      display:flex;align-items:center;justify-content:center;font-size:1.3rem;}
+
+    /* ── CONTAINER ── */
+    .container{max-width:960px;margin:0 auto;padding:40px 20px;}
+
+    /* ── SECTION CARDS ── */
+    .section-card{background:var(--card);border-radius:var(--radius);padding:36px 38px;margin-bottom:32px;
+      box-shadow:var(--shadow);border:2.5px solid transparent;transition:box-shadow .3s;
+      animation:fadeUp .55s ease both;}
+    .section-card:hover{box-shadow:var(--shadow-hover);}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+    .d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
+    .d5{animation-delay:.40s}.d6{animation-delay:.48s}.d7{animation-delay:.56s}.d8{animation-delay:.64s}.d9{animation-delay:.72s}
+
+    /* colour themes */
+    .c-intro{border-color:#DDD8FF}.c-warmup{border-color:#FFE9B0}.c-vocab{border-color:#B8DCFF}
+    .c-gram{border-color:#B8EED8}.c-read{border-color:#B0E8FF}.c-mc{border-color:#E8CEFF}
+    .c-fill{border-color:#FFCAD4}.c-tf{border-color:#FFE0A0}.c-past{border-color:#D0EEFF}
+    .c-syn{border-color:#C8F8E0}.c-unsc{border-color:#BFFCE0}.c-menu{border-color:#FFE4B0}
+    .c-poster1{border-color:#B8F0D8}.c-poster2{border-color:#FFD0DC}
+
+    /* ── SECTION HEADER ── */
+    .sec-header{display:flex;align-items:center;gap:14px;margin-bottom:8px;}
+    .sec-icon{width:54px;height:54px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;}
+    .sec-title{font-family:'Fredoka One',cursive;font-size:1.75rem;}
+    .sec-sub{font-size:.83rem;color:var(--text-light);font-weight:700;margin-top:2px;}
+
+    .c-intro .sec-icon{background:#EEEAFF} .c-intro .sec-title{color:#5C4FC5}
+    .c-warmup .sec-icon{background:#FFF3CC} .c-warmup .sec-title{color:var(--orange)}
+    .c-vocab .sec-icon{background:#E0EEFF} .c-vocab .sec-title{color:var(--blue)}
+    .c-gram .sec-icon{background:#D8FFEE} .c-gram .sec-title{color:#04956A}
+    .c-read .sec-icon{background:#D8F4FF} .c-read .sec-title{color:#0096C7}
+    .c-mc .sec-icon{background:#F2E2FF} .c-mc .sec-title{color:var(--indigo)}
+    .c-fill .sec-icon{background:#FFE4EC} .c-fill .sec-title{color:var(--red)}
+    .c-tf .sec-icon{background:#FFF3D0} .c-tf .sec-title{color:#D4800A}
+    .c-past .sec-icon{background:#DDEEFF} .c-past .sec-title{color:#1456A0}
+    .c-syn .sec-icon{background:#D0FFF0} .c-syn .sec-title{color:#008060}
+    .c-unsc .sec-icon{background:#CFFFED} .c-unsc .sec-title{color:#00875C}
+    .c-menu .sec-icon{background:#FFF3CC} .c-menu .sec-title{color:var(--orange)}
+    .c-poster1 .sec-icon{background:#D0FFE8} .c-poster1 .sec-title{color:#008050}
+    .c-poster2 .sec-icon{background:#FFE8EE} .c-poster2 .sec-title{color:var(--red)}
+
+    .rainbow-line{height:4px;background:linear-gradient(90deg,#FF5757,#FF8C42,#FFD166,#06D6A0,#4D96FF,#C77DFF,#FF6EC7);border-radius:2px;margin:8px 0 26px;}
+
+    /* ── INSTRUCTION BOX ── */
+    .instruction{background:linear-gradient(135deg,#F6F0FF,#EDE6FF);border-left:4px solid var(--purple);
+      border-radius:0 12px 12px 0;padding:11px 18px;margin-bottom:22px;font-size:.87rem;font-weight:700;color:#3D2080;}
+    .instruction em{color:var(--text-light);font-style:normal;font-weight:600;}
+
+    /* ── INTRO ── */
+    .intro-list{display:flex;flex-direction:column;gap:14px;}
+    .intro-item{background:linear-gradient(135deg,#FAFAFA,#F5F4FF);border:2px solid #E8E4FF;border-radius:16px;padding:18px 22px;display:flex;align-items:flex-start;gap:16px;}
+    .intro-emoji{font-size:2rem;flex-shrink:0;}
+    .intro-name{font-family:'Fredoka One',cursive;font-size:1.05rem;color:#5C4FC5;margin-bottom:4px;}
+    .intro-desc{font-size:.86rem;line-height:1.65;color:var(--text-light);}
+    .intro-desc strong{color:var(--text);}
+
+    /* ── WARM UP ── */
+    .wu-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .wu-item{background:#FFFCF0;border:2px solid #FFE9A8;border-radius:14px;padding:18px 20px;}
+    .wu-q{font-weight:800;font-size:.93rem;color:var(--orange);margin-bottom:10px;}
+    .wu-input{width:100%;padding:9px 14px;border:2.5px solid #FFE0A0;border-radius:10px;
+      font-family:'Nunito',sans-serif;font-size:.93rem;font-weight:700;background:white;outline:none;transition:border-color .2s;}
+    .wu-input:focus{border-color:var(--orange);}
+
+    /* ── VOCABULARY ── */
+    .vocab-cat-title{font-size:.85rem;font-weight:900;color:var(--blue);text-transform:uppercase;letter-spacing:.5px;margin:18px 0 12px;}
+    .vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-bottom:6px;}
+    .vocab-card{background:#F5FAFF;border:2.5px solid #DCEEff;border-radius:18px;padding:12px 10px;
+      text-align:center;transition:all .3s;}
+    .vocab-card:hover{transform:translateY(-5px);box-shadow:0 10px 28px rgba(77,150,255,.2);border-color:var(--blue);}
+    .vocab-emoji-box{width:60px;height:60px;background:linear-gradient(135deg,#E8F3FF,#D4E8FF);border-radius:12px;
+      margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:2rem;}
+    .vocab-word{font-family:'Fredoka One',cursive;font-size:.9rem;color:var(--blue);margin-bottom:2px;}
+    .vocab-cat{font-size:.65rem;color:var(--text-light);font-weight:700;text-transform:uppercase;letter-spacing:.3px;margin-bottom:7px;}
+    .btn-speak{background:linear-gradient(135deg,var(--blue),var(--indigo));color:white;border:none;border-radius:50px;
+      padding:4px 11px;font-family:'Nunito',sans-serif;font-size:.74rem;font-weight:800;cursor:pointer;transition:all .2s;}
+    .btn-speak:hover{transform:scale(1.06);box-shadow:0 4px 14px rgba(77,150,255,.45);}
+    .vocab-divider{margin:18px 0 14px;border:none;border-top:2px dashed #E0EEFF;}
+
+    /* ── GRAMMAR BOXES ── */
+    .gram-box{border-radius:16px;padding:22px 26px;margin-bottom:18px;}
+    .gram-box-green{background:linear-gradient(135deg,#EFFFEE,#E4FFF0);border:2px solid #ACE8C0;}
+    .gram-box-blue{background:linear-gradient(135deg,#EFF5FF,#E4EEFF);border:2px solid #ACCAFF;}
+    .gram-rule{font-family:'Fredoka One',cursive;font-size:1.08rem;margin-bottom:12px;}
+    .gram-rule-green{color:#0B7A4F} .gram-rule-blue{color:#1456A0}
+    .gram-table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:12px;}
+    .gram-table th{background:#D4FFE8;padding:10px 14px;text-align:left;color:#0B7A4F;font-weight:800;}
+    .gram-table td{padding:8px 14px;border-bottom:1px solid #D4FFEA;}
+    .gram-table tr:last-child td{border-bottom:none;}
+    .gram-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
+    .chip{border-radius:10px;padding:7px 16px;font-size:.88rem;font-weight:800;border:2px solid;}
+    .chip-blue{background:#EFF6FF;color:#1456A0;border-color:#B0CCFF;}
+    .chip-green{background:#EFFFEE;color:#0B7A4F;border-color:#A8E8C0;}
+    .chip-red{background:#FFF0F2;color:var(--red);border-color:#FFBBC8;}
+    .chip-orange{background:#FFF5E8;color:var(--orange);border-color:#FFD0A0;}
+
+    /* ── READING PASSAGE ── */
+    .reading-passage{background:linear-gradient(135deg,#EEF8FF,#E5F3FF);border:2.5px solid #AADDFF;
+      border-radius:18px;padding:28px 30px;margin-bottom:28px;font-size:.98rem;line-height:2;
+      font-weight:600;color:#1A3A5C;}
+    .passage-title{font-family:'Fredoka One',cursive;font-size:1.25rem;color:#0096C7;margin-bottom:14px;}
+    .hl{background:#FFE680;border-radius:4px;padding:1px 5px;}
+    .read-q{background:white;border:2.5px solid #AADDFF;border-radius:14px;padding:17px 20px;margin-bottom:13px;}
+    .read-q-text{font-weight:800;font-size:.93rem;color:#006B9E;margin-bottom:9px;}
+    .read-ans{width:100%;min-height:58px;padding:10px 14px;border:2.5px solid #AADDFF;border-radius:10px;
+      font-family:'Nunito',sans-serif;font-size:.93rem;font-weight:700;resize:vertical;outline:none;transition:border-color .2s;}
+    .read-ans:focus{border-color:#0096C7;}
+
+    /* ── MULTIPLE CHOICE ── */
+    .mc-card{background:#F9F8FF;border:2.5px solid #E8E2FF;border-radius:16px;padding:20px 22px;margin-bottom:16px;transition:all .25s;}
+    .mc-card.ok{background:#F0FFF8;border-color:#A8E8CC;}
+    .mc-card.bad{background:#FFF4F5;border-color:#FFC0C8;}
+    .mc-num{font-size:.73rem;font-weight:900;color:var(--indigo);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px;}
+    .mc-q{font-size:.98rem;font-weight:800;margin-bottom:14px;line-height:1.55;}
+    .mc-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+    .mc-opt{background:white;border:2.5px solid #DDD8FF;border-radius:12px;padding:10px 16px;
+      font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;transition:all .2s;text-align:left;color:var(--text);}
+    .mc-opt:hover:not(:disabled){border-color:var(--purple);background:#F8EEFF;transform:translateX(4px);}
+    .mc-opt.opt-ok{background:#EDFFF6;border-color:var(--green);color:#0B6B4A;}
+    .mc-opt.opt-bad{background:#FFF0F2;border-color:var(--red);color:#C02030;}
+    .mc-opt:disabled{cursor:default;}
+    .mc-fb{margin-top:10px;font-size:.85rem;font-weight:800;display:none;}
+    .mc-fb.show{display:block;} .mc-fb.fb-ok{color:#0B6B4A;} .mc-fb.fb-bad{color:#C02030;}
+
+    /* ── FILL IN GAPS ── */
+    .fill-sent{background:#FFF5F7;border:2.5px solid #FFD0DC;border-radius:14px;padding:14px 20px;
+      margin-bottom:12px;font-size:.97rem;font-weight:700;display:flex;align-items:center;flex-wrap:wrap;gap:6px;line-height:2.4;}
+    .fill-inp{border:none;border-bottom:3px solid var(--red);background:transparent;
+      font-family:'Nunito',sans-serif;font-size:.97rem;font-weight:800;color:var(--red);min-width:90px;
+      padding:2px 6px;outline:none;text-align:center;}
+    .fill-inp.inp-ok{color:var(--green);border-bottom-color:var(--green);}
+    .fill-inp.inp-bad{color:var(--red);}
+    .verb-hint{background:#FFE8EE;color:var(--red);border-radius:6px;padding:2px 8px;font-size:.78rem;font-weight:900;}
+    .word-bank-box{background:#FFF0F4;border:2.5px dashed #FFB8CC;border-radius:14px;padding:16px 20px;margin-bottom:20px;}
+    .wb-title{font-size:.8rem;font-weight:900;color:var(--red);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;}
+    .wb-words{display:flex;flex-wrap:wrap;gap:9px;}
+    .wb-word{background:white;border:2px solid #FFB8CC;border-radius:50px;padding:5px 14px;font-size:.88rem;font-weight:800;color:var(--red);}
+    .fill-part-title{font-family:'Fredoka One',cursive;font-size:1.08rem;color:var(--red);margin:24px 0 8px;}
+    .btn-check{border:none;border-radius:50px;padding:11px 30px;font-family:'Nunito',sans-serif;
+      font-size:.93rem;font-weight:800;cursor:pointer;transition:all .22s;margin-top:12px;color:white;}
+    .btn-check:hover{transform:translateY(-2px);}
+    .btn-check-red{background:linear-gradient(135deg,var(--red),#FF4580);}
+    .btn-check-red:hover{box-shadow:0 6px 20px rgba(255,87,87,.4);}
+    .btn-check-green{background:linear-gradient(135deg,var(--green),#04A880);}
+    .btn-check-green:hover{box-shadow:0 6px 20px rgba(6,214,160,.4);}
+    .btn-check-blue{background:linear-gradient(135deg,var(--blue),var(--indigo));}
+    .btn-check-blue:hover{box-shadow:0 6px 20px rgba(77,150,255,.4);}
+    .btn-check-orange{background:linear-gradient(135deg,var(--orange),#FF6B00);}
+    .btn-check-orange:hover{box-shadow:0 6px 20px rgba(255,140,66,.4);}
+    .btn-check-teal{background:linear-gradient(135deg,#00C4A0,#009980);}
+    .btn-check-teal:hover{box-shadow:0 6px 20px rgba(0,196,160,.4);}
+
+    /* ── TRUE / FALSE ── */
+    .tf-card{background:#FFFCF0;border:2.5px solid #FFE4A0;border-radius:16px;padding:18px 22px;margin-bottom:14px;transition:all .25s;}
+    .tf-card.ok{background:#F0FFF8;border-color:#A8E8CC;}
+    .tf-card.bad{background:#FFF4F5;border-color:#FFC0C8;}
+    .tf-num{font-size:.72rem;font-weight:900;color:#D4800A;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+    .tf-stmt{font-size:.96rem;font-weight:800;margin-bottom:12px;}
+    .tf-btns{display:flex;gap:10px;max-width:240px;}
+    .tf-btn{flex:1;border:2.5px solid;border-radius:12px;padding:9px;font-family:'Nunito',sans-serif;
+      font-size:.9rem;font-weight:800;cursor:pointer;transition:all .2s;background:white;}
+    .tf-t{color:#0B6B4A;border-color:#A8E8CC;} .tf-f{color:var(--red);border-color:#FFB8C4;}
+    .tf-t:hover:not(:disabled){background:#EDFFF6;transform:scale(1.04);}
+    .tf-f:hover:not(:disabled){background:#FFF0F2;transform:scale(1.04);}
+    .tf-btn:disabled{cursor:default;}
+    .tf-btn.opt-ok{background:#EDFFF6;border-color:var(--green);}
+    .tf-btn.opt-bad{background:#FFF0F2;border-color:var(--red);}
+    .tf-fb{margin-top:9px;font-size:.84rem;font-weight:800;display:none;}
+    .tf-fb.show{display:block;} .tf-fb.fb-ok{color:#0B6B4A;} .tf-fb.fb-bad{color:#C02030;}
+
+    /* ── SIMPLE PAST ── */
+    .pt-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .pt-item{background:#F0F7FF;border:2.5px solid #B8D8FF;border-radius:14px;padding:16px 20px;
+      display:flex;align-items:center;gap:14px;}
+    .pt-verb{font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--blue);min-width:90px;}
+    .pt-arrow{color:var(--text-light);font-size:1rem;font-weight:800;}
+    .pt-inp{border:none;border-bottom:3px solid var(--blue);background:transparent;
+      font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;color:var(--blue);
+      min-width:90px;padding:2px 6px;outline:none;text-align:center;}
+    .pt-inp.inp-ok{color:var(--green);border-bottom-color:var(--green);}
+    .pt-inp.inp-bad{color:var(--red);border-bottom-color:var(--red);}
+    .pt-type{font-size:.7rem;font-weight:900;border-radius:6px;padding:2px 8px;margin-left:auto;}
+    .pt-regular{background:#E8FFEE;color:#0B7A4F;}
+    .pt-irregular{background:#FFF0F2;color:var(--red);}
+
+    /* ── SYNONYM MATCH ── */
+    .syn-container{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .syn-col-title{font-family:'Fredoka One',cursive;font-size:.95rem;margin-bottom:10px;}
+    .syn-col-left .syn-col-title{color:var(--indigo);}
+    .syn-col-right .syn-col-title{color:var(--orange);}
+    .syn-col{display:flex;flex-direction:column;gap:9px;}
+    .syn-word{padding:12px 18px;border-radius:13px;border:2.5px solid;cursor:pointer;
+      font-weight:800;font-size:.92rem;transition:all .22s;text-align:center;user-select:none;}
+    .syn-left{background:#F0EEFF;border-color:#C8B8FF;color:#5C2A9C;}
+    .syn-right{background:#FFF3E8;border-color:#FFB890;color:#C05000;}
+    .syn-word.selected{transform:scale(1.05);box-shadow:0 4px 18px rgba(0,0,0,.15);}
+    .syn-left.selected{background:#D8CCFF;border-color:var(--indigo);}
+    .syn-right.selected{background:#FFE0C0;border-color:var(--orange);}
+    .syn-word.matched{background:#EDFFF6!important;border-color:var(--green)!important;
+      color:#0B6B4A!important;cursor:default;transform:none;}
+    .syn-word.wrong{animation:shake .4s;}
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+    /* ── UNSCRAMBLE ── */
+    .uns-row{background:#F2FFFB;border:2.5px solid #A8F0D8;border-radius:14px;padding:14px 20px;
+      margin-bottom:12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+    .uns-scram{font-family:'Fredoka One',cursive;font-size:1.1rem;color:#00875C;min-width:120px;letter-spacing:2px;}
+    .uns-arrow{color:var(--text-light);font-weight:800;font-size:1rem;}
+    .uns-inp{border:none;border-bottom:3px solid #00875C;background:transparent;
+      font-family:'Nunito',sans-serif;font-size:.97rem;font-weight:800;color:#00875C;
+      min-width:100px;padding:2px 6px;outline:none;text-align:center;text-transform:uppercase;}
+    .uns-inp.inp-ok{color:var(--green);border-bottom-color:var(--green);}
+    .uns-inp.inp-bad{color:var(--red);border-bottom-color:var(--red);}
+
+    /* ── DRAG & DROP ── */
+    .dd-pool-wrap{background:#F8F8FF;border:2.5px dashed #C8C0FF;border-radius:16px;padding:16px;margin-bottom:22px;min-height:80px;}
+    .dd-pool-title{font-size:.8rem;font-weight:900;color:var(--indigo);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;}
+    .dd-pool{display:flex;flex-wrap:wrap;gap:10px;}
+    .dd-zones{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+    .dd-zone{min-height:130px;border-radius:16px;padding:14px;border:3px dashed;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;transition:all .2s;}
+    .dd-zone-h{background:#F0FFF8;border-color:#A8E8CC;}
+    .dd-zone-u{background:#FFF4F5;border-color:#FFB8C4;}
+    .dd-zone.drag-over{transform:scale(1.02);border-style:solid;}
+    .dd-zone-h.drag-over{background:#D8FFE8;border-color:var(--green);}
+    .dd-zone-u.drag-over{background:#FFDDE4;border-color:var(--red);}
+    .dd-zone-title{width:100%;font-family:'Fredoka One',cursive;font-size:1rem;margin-bottom:4px;}
+    .dd-zone-h .dd-zone-title{color:#008050;}
+    .dd-zone-u .dd-zone-title{color:var(--red);}
+    .dd-card{padding:8px 14px;border-radius:12px;border:2.5px solid;cursor:grab;
+      font-weight:800;font-size:.88rem;transition:all .2s;user-select:none;
+      display:flex;align-items:center;gap:5px;background:white;}
+    .dd-card:active{cursor:grabbing;opacity:.7;}
+    .dd-pool .dd-card{background:#F0EEFF;border-color:#C8B8FF;color:#5C2A9C;}
+    .dd-zone-h .dd-card{background:#E8FFF4;border-color:#A8E8CC;color:#0B6B4A;}
+    .dd-zone-u .dd-card{background:#FFF0F4;border-color:#FFB8C4;color:#C02030;}
+    .dd-card.dd-correct{border-color:var(--green)!important;background:#EDFFF6!important;}
+    .dd-card.dd-wrong{border-color:var(--red)!important;background:#FFF0F2!important;}
+
+    /* ── RESTAURANT MENU ── */
+    .menu-header-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:18px;}
+    .menu-input{width:100%;padding:9px 14px;border:2.5px solid #FFE0A0;border-radius:10px;
+      font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;background:white;outline:none;
+      transition:border-color .2s;}
+    .menu-input:focus{border-color:var(--orange);}
+    .menu-input-label{font-size:.76rem;font-weight:900;color:var(--orange);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+    .menu-sec-title{font-family:'Fredoka One',cursive;font-size:1rem;color:var(--orange);
+      margin:18px 0 10px;padding-bottom:6px;border-bottom:2px dashed #FFE0A0;}
+    .menu-item-row{display:flex;gap:10px;margin-bottom:8px;align-items:center;}
+    .menu-item-name{flex:3;}
+    .menu-item-price{flex:1;}
+    .btn-preview{background:linear-gradient(135deg,var(--orange),#FF6B00);color:white;border:none;border-radius:50px;
+      padding:12px 30px;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:800;cursor:pointer;transition:all .22s;margin-top:8px;}
+    .btn-preview:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,140,66,.4);}
+
+    /* Menu Preview Card */
+    .menu-preview{background:linear-gradient(135deg,#FFFEF8,#FFFCF0);border:3px solid #FFD88A;
+      border-radius:22px;padding:32px;margin-top:24px;display:none;}
+    .menu-preview.show{display:block;animation:fadeUp .4s ease;}
+    .menu-preview-name{font-family:'Fredoka One',cursive;font-size:2.2rem;text-align:center;color:var(--orange);margin-bottom:4px;}
+    .menu-preview-info{text-align:center;font-size:.8rem;color:var(--text-light);font-weight:700;margin-bottom:20px;padding-bottom:16px;border-bottom:2px solid #FFE8A0;}
+    .menu-preview-sec-title{font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--red);
+      background:linear-gradient(90deg,#FFF0E8,transparent);border-left:4px solid var(--orange);
+      padding:6px 14px;border-radius:0 8px 8px 0;margin:14px 0 8px;}
+    .menu-preview-item{display:flex;justify-content:space-between;padding:5px 8px;font-size:.9rem;font-weight:700;border-bottom:1px dashed #FFE8C0;}
+    .menu-preview-item:last-child{border-bottom:none;}
+    .menu-preview-price{color:var(--orange);font-family:'Fredoka One',cursive;}
+
+    /* ── POSTER WRITE ── */
+    .poster-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+    .poster-col{border-radius:18px;padding:22px;border:2.5px solid;}
+    .poster-col-h{background:linear-gradient(135deg,#F0FFF8,#E8FFF2);border-color:#A8E8CC;}
+    .poster-col-u{background:linear-gradient(135deg,#FFF4F5,#FFE8EC);border-color:#FFB8C4;}
+    .poster-col-title{font-family:'Fredoka One',cursive;font-size:1.25rem;margin-bottom:12px;}
+    .poster-col-h .poster-col-title{color:#008050;}
+    .poster-col-u .poster-col-title{color:var(--red);}
+    .poster-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+    .poster-num{font-family:'Fredoka One',cursive;font-size:1rem;width:26px;flex-shrink:0;}
+    .poster-col-h .poster-num{color:#008050;}
+    .poster-col-u .poster-num{color:var(--red);}
+    .poster-inp{flex:1;padding:8px 12px;border-radius:10px;font-family:'Nunito',sans-serif;
+      font-size:.9rem;font-weight:700;outline:none;transition:border-color .2s;}
+    .poster-col-h .poster-inp{border:2px solid #A8E8CC;background:#F8FFFB;}
+    .poster-col-h .poster-inp:focus{border-color:var(--green);}
+    .poster-col-u .poster-inp{border:2px solid #FFB8C4;background:#FFF8FA;}
+    .poster-col-u .poster-inp:focus{border-color:var(--red);}
+
+    /* ── POINTS TOAST ── */
+    .pts-toast{position:fixed;font-family:'Fredoka One',cursive;font-size:1.85rem;pointer-events:none;
+      z-index:300;animation:floatUp 1.4s ease both;}
+    @keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-82px) scale(1.35)}}
+
+    /* ── NOTIFICATION ── */
+    .notif{position:fixed;bottom:24px;right:24px;background:white;border-radius:14px;padding:13px 20px;
+      box-shadow:0 8px 32px rgba(0,0,0,.14);font-weight:800;font-size:.88rem;z-index:500;
+      transform:translateX(220px);opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);}
+    .notif.show{transform:translateX(0);opacity:1;}
+    .notif.n-ok{border-left:4px solid var(--green);}
+    .notif.n-bad{border-left:4px solid var(--red);}
+
+    /* ── MODAL ── */
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:998;opacity:0;pointer-events:none;transition:opacity .3s;}
+    .overlay.show{opacity:1;pointer-events:all;}
+    .modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:white;
+      border-radius:28px;padding:44px 54px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.2);
+      z-index:999;transition:transform .5s cubic-bezier(.34,1.56,.64,1);}
+    .modal.show{transform:translate(-50%,-50%) scale(1);}
+    .modal-emoji{font-size:4.2rem;margin-bottom:10px;}
+    .modal-title{font-family:'Fredoka One',cursive;font-size:2.1rem;margin-bottom:6px;
+      background:linear-gradient(135deg,var(--orange),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .modal-score{font-size:1.1rem;font-weight:700;color:var(--text-light);margin-bottom:24px;}
+    .modal-close{background:linear-gradient(135deg,var(--blue),var(--purple));color:white;border:none;
+      border-radius:50px;padding:13px 34px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;cursor:pointer;}
+
+    /* ── FOOTER ── */
+    .footer{text-align:center;padding:44px 20px;border-top:4px solid transparent;
+      border-image:linear-gradient(90deg,#FF5757,#FF8C42,#FFD166,#06D6A0,#4D96FF,#C77DFF,#FF6EC7) 1;margin-top:12px;}
+    .footer-brand{font-family:'Fredoka One',cursive;font-size:1.4rem;
+      background:linear-gradient(135deg,var(--orange),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px;}
+    .footer-sub{font-size:.84rem;color:var(--text-light);font-weight:700;}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:640px){
+      .wu-grid,.mc-opts,.pt-grid,.syn-container,.dd-zones,.poster-grid,.menu-header-grid{grid-template-columns:1fr;}
+      .hero h1{font-size:2.6rem;}
+      .score-bar{flex-wrap:wrap;gap:8px;}
+      .progress-wrap{order:3;flex:none;width:100%;max-width:100%;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════ SCORE BAR ══════════════════ -->
+<div class="score-bar">
+  <div>
+    <div class="score-pts-label">⭐ Points</div>
+    <div class="score-pts-value" id="scoreVal">0 pts</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label" id="progLabel">0% Complete</div>
+    <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+  </div>
+  <div class="bar-btns">
+    <button class="btn-save" onclick="saveProgress()">💾 Save</button>
+    <button class="btn-reset" onclick="confirmReset()">🔄 Reset</button>
+  </div>
+</div>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🍽️ English Homework • A2+ Level</div>
+    <h1>Food Around the World! 🌍</h1>
+    <p class="hero-subtitle">Meals · Simple Past Tense · Vocabulary · Creative Writing</p>
+    <div class="hero-topics">
+      <span class="topic-chip">🍳 Breakfast &amp; Meals</span>
+      <span class="topic-chip">🇬🇧 UK vs 🇯🇵 Japan</span>
+      <span class="topic-chip">📝 Simple Past</span>
+      <span class="topic-chip">🔤 Synonyms</span>
+      <span class="topic-chip">🍽️ Restaurant Menu</span>
+    </div>
+    <div class="hero-student">
+      <div class="hero-avatar">👧</div>
+      <span>Student: Lal Agin &nbsp;•&nbsp; Istanbul 🇹🇷</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ MAIN CONTENT ══════════════════ -->
+<div class="container">
+
+  <!-- ── 1. INTRODUCTION ── -->
+  <div class="section-card c-intro d1">
+    <div class="sec-header">
+      <div class="sec-icon">🎯</div>
+      <div><div class="sec-title">Introduction</div><div class="sec-sub">What you will learn and practise today</div></div>
+    </div>
+    <div class="rainbow-line"></div>
+    <div class="intro-list">
+      <div class="intro-item">
+        <div class="intro-emoji">🍳</div>
+        <div>
+          <div class="intro-name">Food &amp; Meals Vocabulary</div>
+          <div class="intro-desc">Learn words for <strong>breakfast, lunch, dinner, snacks, drinks</strong> and <strong>desserts</strong>. Explore food from the <strong>UK 🇬🇧</strong> and <strong>Japan 🇯🇵</strong>!<br><em style="color:var(--text-light);">(İngiltere ve Japonya'ya ait yemek kelimelerini öğren!)</em></div>
+        </div>
+      </div>
+      <div class="intro-item">
+        <div class="intro-emoji">📝</div>
+        <div>
+          <div class="intro-name">Simple Past Tense — Geçmiş Zaman</div>
+          <div class="intro-desc">We use the <strong>Simple Past</strong> to talk about finished actions in the past. Regular verbs add <strong>-ed</strong>, irregular verbs change completely!<br><em style="color:var(--text-light);">(Geçmişte tamamlanan eylemler için kullanılır. Düzenli fiiller -ed alır, düzensiz fiiller tamamen değişir!)</em></div>
+        </div>
+      </div>
+      <div class="intro-item">
+        <div class="intro-emoji">🔤</div>
+        <div>
+          <div class="intro-name">Synonyms — Eş Anlamlı Kelimeler</div>
+          <div class="intro-desc">Synonyms are words with <strong>the same or similar meaning</strong>. For example: <strong>big = large</strong>, <strong>tasty = delicious</strong>.<br><em style="color:var(--text-light);">(Eş anlamlı kelimeler aynı veya benzer anlama sahip kelimelerdir.)</em></div>
+        </div>
+      </div>
+      <div class="intro-item">
+        <div class="intro-emoji">🍽️</div>
+        <div>
+          <div class="intro-name">Creative Task: Design Your Own Restaurant!</div>
+          <div class="intro-desc">You will create a <strong>restaurant menu</strong> with your imagination! Give it a name, an address and fill in the menu sections.<br><em style="color:var(--text-light);">(Hayalimdeki restoranı tasarla — isim, adres ve menü bölümleri ile!)</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 2. WARM UP ── -->
+  <div class="section-card c-warmup d2">
+    <div class="sec-header">
+      <div class="sec-icon">☀️</div>
+      <div><div class="sec-title">Warm Up</div><div class="sec-sub">Let's start with some questions about food and your day!</div></div>
+    </div>
+    <div class="rainbow-line"></div>
+    <div class="instruction">✏️ Write full sentences! &nbsp;<em>(Tam cümleler yaz!)</em></div>
+    <div class="wu-grid">
+      <div class="wu-item"><div class="wu-q">1. What did you have for breakfast today? 🍳</div><input type="text" class="wu-input" id="wu1" placeholder="This morning I had…" oninput="saveAuto()"></div>
+      <div class="wu-item"><div class="wu-q">2. What is your favourite food? 😋</div><input type="text" class="wu-input" id="wu2" placeholder="My favourite food is…" oninput="saveAuto()"></div>
+      <div class="wu-item"><div class="wu-q">3. Did you cook anything last week? 👨‍🍳</div><input type="text" class="wu-input" id="wu3" placeholder="Yes, I cooked… / No, I didn't…" oninput="saveAuto()"></div>
+      <div class="wu-item"><div class="wu-q">4. Name one healthy food and one unhealthy food. 🥦🍔</div><input type="text" class="wu-input" id="wu4" placeholder="Healthy: … Unhealthy: …" oninput="saveAuto()"></div>
+      <div class="wu-item"><div class="wu-q">5. What do people eat for breakfast in Turkey? 🇹🇷</div><input type="text" class="wu-input" id="wu5" placeholder="In Turkey, people eat…" oninput="saveAuto()"></div>
+      <div class="wu-item"><div class="wu-q">6. Have you ever tried Japanese food? 🍣</div><input type="text" class="wu-input" id="wu6" placeholder="Yes, I tried… / No, I have never…" oninput="saveAuto()"></div>
+    </div>
+  </div>
+
+  <!-- ── 3. VOCABULARY CHECK ── -->
+  <div class="section-card c-vocab d3">
+    <div class="sec-header">
+      <div class="sec-icon">📖</div>
+      <div><div class="sec-title">Vocabulary Check</div><div class="sec-sub">Food words — press 🔊 Listen to hear each word!</div></div>
+    </div>
+    <div class="rainbow-line"></div>
+    <div id="vocabContainer"></div>
+  </div>
+
+  <!-- ── 4. GRAMMAR FOCUS ── -->
+  <div class="section-card c-gram d3">
+    <div class="sec-header">
+      <div class="sec-icon">📝</div>
+      <div><div class="sec-title">Grammar Focus</div><div class="sec-sub">Simple Past Tense — study these rules carefully!</div></div>
+    </div>
+    <div class="rainbow-line"></div>
+
+    <div class="gram-box gram-box-green">
+      <div class="gram-rule gram-rule-green">✅ Regular Verbs — add -ed &nbsp;<em style="font-family:'Nunito';font-size:.82rem;color:#0B7A4F;">(Düzenli Fiiller)</em></div>
+      <div style="font-size:.87rem;color:#0B7A4F;font-weight:700;margin-bottom:10px;">Most verbs just add <strong>-ed</strong> to form the past tense. Verbs ending in <strong>-e</strong> only add <strong>-d</strong>. Verbs ending in consonant+y change to <strong>-ied</strong>.</div>
+      <table class="gram-table">
+        <thead><tr><th>Base Form</th><th>Simple Past</th><th>Example Sentence</th></tr></thead>
+        <tbody>
+          <tr><td>cook</td><td style="font-weight:900;color:#0B7A4F;">cooked</td><td style="color:var(--text-light);font-size:.85rem;">She cooked pasta yesterday.</td></tr>
+          <tr><td>bake</td><td style="font-weight:900;color:#0B7A4F;">baked</td><td style="color:var(--text-light);font-size:.85rem;">He baked a cake last Sunday.</td></tr>
+          <tr><td>enjoy</td><td style="font-weight:900;color:#0B7A4F;">enjoyed</td><td style="color:var(--text-light);font-size:.85rem;">They enjoyed the meal a lot.</td></tr>
+          <tr><td>like</td><td style="font-weight:900;color:#0B7A4F;">liked</td><td style="color:var(--text-light);font-size:.85rem;">I liked the sushi very much.</td></tr>
+          <tr><td>try</td><td style="font-weight:900;color:#0B7A4F;">tried</td><td style="color:var(--text-light);font-size:.85rem;">She tried miso soup for the first time.</td></tr>
+          <tr><td>taste</td><td style="font-weight:900;color:#0B7A4F;">tasted</td><td style="color:var(--text-light);font-size:.85rem;">It tasted delicious!</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="gram-box gram-box-blue">
+      <div class="gram-rule gram-rule-blue">⚠️ Irregular Verbs — completely different! &nbsp;<em style="font-family:'Nunito';font-size:.82rem;color:#1456A0;">(Düzensiz Fiiller — ezber gerekir!)</em></div>
+      <table class="gram-table">
+        <thead><tr><th>Base Form</th><th>Simple Past</th><th>Example Sentence</th></tr></thead>
+        <tbody>
+          <tr><td>eat</td><td style="font-weight:900;color:var(--red);">ate</td><td style="color:var(--text-light);font-size:.85rem;">I ate sushi for dinner.</td></tr>
+          <tr><td>drink</td><td style="font-weight:900;color:var(--red);">drank</td><td style="color:var(--text-light);font-size:.85rem;">She drank green tea.</td></tr>
+          <tr><td>make</td><td style="font-weight:900;color:var(--red);">made</td><td style="color:var(--text-light);font-size:.85rem;">He made a sandwich.</td></tr>
+          <tr><td>have</td><td style="font-weight:900;color:var(--red);">had</td><td style="color:var(--text-light);font-size:.85rem;">We had a big breakfast.</td></tr>
+          <tr><td>go</td><td style="font-weight:900;color:var(--red);">went</td><td style="color:var(--text-light);font-size:.85rem;">They went to a restaurant.</td></tr>
+          <tr><td>buy</td><td style="font-weight:900;color:var(--red);">bought</td><td style="color:var(--text-light);font-size:.85rem;">She bought fresh vegetables.</td></tr>
+          <tr><td>see</td><td style="font-weight:900;color:var(--red);">saw</td><td style="color:var(--text-light);font-size:.85rem;">I saw the menu on the table.</td></tr>
+          <tr><td>find</td><td style="font-weight:900;color:var(--red);">found</td><td style="color:var(--text-light);font-size:.85rem;">She found the recipe online.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── 5. READING PASSAGE ── -->
+  <div class="section-card c-read d4">
+    <div class="sec-header">
+      <div class="sec-icon">📰</div>
+      <div><div class="sec-title">Reading &amp; Writing</div><div class="sec-sub">Read the passage carefully, then answer the questions!</div></div>
+    </div>
+    <div class="rainbow-line"></div>
+    <div class="instruction">📖 Read the text below. Notice how <strong>Simple Past</strong> is used. <em>(Metni dikkatlice oku. Geçmiş zamanın nasıl kullanıldığına dikkat et!)</em></div>
+
+    <div class="reading-passage">
+      <div class="passage-title">🌍 A Morning Around the World</div>
+      <p>
+        Last week, I <span class="hl">learned</span> about breakfast in two very different countries: the <strong>United Kingdom 🇬🇧</strong> and <strong>Japan 🇯🇵</strong>.<br><br>
+
+        In the United Kingdom, people <span class="hl">started</span> the day with a very big breakfast. They <span class="hl">ate</span> bacon, eggs, toast, <span class="hl">baked beans</span> and sausages. Some people also <span class="hl">had</span> grilled tomatoes and mushrooms on the side. They <span class="hl">drank</span> a warm cup of tea or a glass of orange juice. This breakfast <span class="hl">was</span> called a "Full English Breakfast." It <span class="hl">was</span> very filling and <span class="hl">tasted</span> absolutely delicious! Most of the food <span class="hl">was</span> salty and warm. Milk and butter, which are <span class="hl">dairy products</span>, were often used in cooking too.<br><br>
+
+        In Japan, breakfast <span class="hl">was</span> very different. Japanese people <span class="hl">ate</span> steamed white rice and <span class="hl">drank</span> miso soup. They also <span class="hl">had</span> grilled fish and pickled vegetables on the side. Sometimes they <span class="hl">ate</span> a small piece of tofu too. They <span class="hl">drank</span> green tea with their meal. The Japanese breakfast <span class="hl">was</span> healthy, light and nutritious. There <span class="hl">were</span> no sweet or dairy foods — the flavours <span class="hl">were</span> mostly salty and savoury.<br><br>
+
+        I <span class="hl">thought</span> about both breakfasts. Both <span class="hl">were</span> interesting and delicious! The English breakfast <span class="hl">was</span> large, salty and very filling. The Japanese breakfast <span class="hl">was</span> small, light and healthy. Different countries have different food habits, and I <span class="hl">found</span> that absolutely wonderful! 🌟
+      </p>
+    </div>
+
+    <p style="font-family:'Fredoka One',cursive;font-size:1.08rem;color:#0096C7;margin-bottom:16px;">✏️ Answer the questions in full sentences:</p>
+    <div id="readingQsContainer"></div>
+  </div>
+
+  <!-- ── 6. MULTIPLE CHOICE ── -->
+  <div class="section-card c-mc d5">
+    <div class="sec-header">
+      <div class="sec-icon">🎯</div>
+      <div><div class="sec-title">Multiple Choice</div><div class="sec-sub">Choose the correct answer! ⭐ +10 points each</div></div>
+    </div>
+    <div class="rainbow-line"></div>
+    <div class="instruction">🎮 Choose the best answer for each question. <em>(En doğru şıkkı seç!)</em></div>
+    <div id="mcContainer"></div>
+  </div>
+
+  <!-- ── 7. FILL IN THE GAPS ── -->
+  <div class="section-card c-fill d5">
+    <div class="sec-header">
+      <div class="sec-icon">✍️</div>
+      <div><div class="sec-title">Fill in the Gaps</div><div class="sec-sub">Complete the sentences! ⭐ +10 points each</div></div>
+    </div>
+    <div class="rainbow-line"></div>
+
+    <div class="fill-part-title">Part A — Use the Word Bank 📋</div>
+    <div class="instruction"><em>(Kelime kutusunu kullan!)</em></div>
+    <div class="word-bank-box"><div class="wb-title">📦 Word Bank</div><div class="wb-words" id="wordBankA"></div></div>
+    <div id="fillAContainer"></div>
+    <button class="btn-check btn-check-red" onclick="checkFillA()">✅ Check Part A</button>
+
+    <div class="fill-part-title" style="margin-top:32px;">Part B — Write the Correct Past Tense! 💪</div>
+    <div class="instruction"><em>(Parantezdeki fiilin geçmiş zamanlı halini yaz!)</em> The verb is given in brackets. Write its Simple Past form.</div>
+    <div id="fillBContainer"></div>
+    <button class="btn-check btn-check-red" onclick="checkFillB()">✅ Check Part B</button>
+  </div>
+
+  <!-- ── 8. TRUE OR FALSE ── -->
+  <div class="section-card c-tf d6">
+    <div class="sec-header">
+      <div class="sec-icon">✔️</div>
+      <div><div class="sec-title">True or False</div><div class="sec-sub">Read each statement and decide! ⭐ +10 points each</div></div>
+    </div>
+    <div class="rainbow-line"></div>
+    <div class="instruction">👀 Is the sentence TRUE ✅ or FALSE ❌? <em>(Doğru mu yanlış mı?)</em></div>
+    <div id="tfContainer"></div>
+  </div>
+
+  <!-- ── 9. SIMPLE PAST PRACTICE ── -->
+  <div class="section-card c-past d6">
+    <div class="sec-header">
+      <div class="sec-icon">⏱️</div>
+      <div><div class="sec-title">Simple Past Practice</div><div class="sec-sub">Write the correct past tense form! ⭐ +10 points each</div></div>
+    </div>
+    <div class="rainbow-line"></div>
+    <div class="instruction">🔡 Write the <strong>Simple Past</strong> form of each verb. <em>(Her fiilin geçmiş zamanını yaz!)</em> &nbsp;<span style="color:var(--red);font-weight:800;">⚠️ Red = Irregular</span> &nbsp;<span style="color:var(--green);font-weight:800;">✅ Green = Regular</span></div>
+    <div class="pt-grid" id="ptContainer"></div>
+    <button class="btn-check btn-check-blue" onclick="checkPastTense()">✅ Check Past Tense</button>
+  </div>
+
+  <!-- ── 10. SYNONYM MATCH ── -->
+  <div class="section-card c-syn d7">
+    <div class="sec-header">
+      <div class="sec-icon">🔗</div>
+      <div><div class="sec-title">Synonym Match</div><div class="sec-sub">Click a word, then click its synonym! ⭐ +10 points each</div></div>
+    </div>
+    <div class="rainbow-line"></div>
+    <div class="instruction">🖱️ <strong>Click</strong> a word on the left, then <strong>click</strong> its matching synonym on the right. <em>(Sol taraftan bir kelime seç, sağdan eş anlamlısını bul!)</em></div>
+    <div class="syn-container">
+      <div class="syn-col syn-col-left">
+        <div class="syn-col-title">💜 Words</div>
+        <div id="synLeft"></div>
+      </div>
+      <div class="syn-col syn-col-right">
+        <div class="syn-col-title">🧡 Synonyms</div>
+        <div id="synRight"></div>
+      </div>
+    </div>
+    <div id="synResult" style="margin-top:14px;font-weight:800;font-size:.9rem;color:var(--green);display:none;">
+      🎉 All synonyms matched! Excellent work!
+    </div>
+  </div>
+
+  <!-- ── 11. UNSCRAMBLE ── -->
+  <div class="section-card c-unsc d7">
+    <div class="sec-header">
+      <div class="sec-icon">🔀</div>
+      <div><div class="sec-title">Unscramble the Words</div><div class="sec-sub">Put the letters in the correct order! ⭐ +10 points each</div></div>
+    </div>
+    <div class="rainbow-line"></div>
+    <div class="instruction">🔡 Each food word is scrambled. Write the correct word! <em>(Karışık harfleri doğru kelimeye çevir!)</em></div>
+    <div id="unsContainer"></div>
+    <button class="btn-check btn-check-teal" onclick="checkUnscramble()">✅ Check Answers</button>
+  </div>
+
+  <!-- ── 12. RESTAURANT MENU CREATOR ── -->
+  <div class="section-card c-menu d8">
+    <div class="sec-header">
+      <div class="sec-icon">🍽️</div>
+      <div><div class="sec-title">Design Your Restaurant! 🌟</div><div class="sec-sub">Create your own restaurant menu — be creative!</div></div>
+    </div>
+    <div class="rainbow-line"></div>
+    <div class="instruction">✨ Fill in all sections to design your dream restaurant! Then click <strong>Preview My Menu</strong>. <em>(Hayal ettiğin restoranı tasarla! Her bölümü doldur.)</em></div>
+
+    <div class="menu-header-grid">
+      <div><div class="menu-input-label">🏠 Restaurant Name</div><input class="menu-input" id="m-name" placeholder="e.g. Lal's Kitchen ✨" oninput="saveAuto()"></div>
+      <div><div class="menu-input-label">📍 Address</div><input class="menu-input" id="m-addr" placeholder="e.g. 12 Rainbow Street, Istanbul" oninput="saveAuto()"></div>
+      <div><div class="menu-input-label">📞 Phone</div><input class="menu-input" id="m-phone" placeholder="e.g. 0212 555 0101" oninput="saveAuto()"></div>
+    </div>
+
+    <div id="menuSections"></div>
+
+    <button class="btn-preview" onclick="previewMenu()">🌟 Preview My Menu</button>
+    <div class="menu-preview" id="menuPreview"></div>
+  </div>
+
+  <!-- ── 13. HEALTHY vs UNHEALTHY — DRAG & DROP ── -->
+  <div class="section-card c-poster1 d8">
+    <div class="sec-header">
+      <div class="sec-icon">🥦</div>
+      <div><div class="sec-title">Healthy or Unhealthy? — Drag &amp; Drop</div><div class="sec-sub">Sort the foods into the correct category!</div></div>
+    </div>
+    <div class="rainbow-line"></div>
+    <div class="instruction">🖱️ <strong>Drag</strong> each food card to the correct column. Then click <strong>Check</strong>! <em>(Her yemek kartını doğru sütuna sürükle!)</em></div>
+
+    <div class="dd-pool-wrap">
+      <div class="dd-pool-title">🃏 Food Cards — drag these!</div>
+      <div class="dd-pool" id="dd-pool" ondragover="onDragOver(event,'pool')" ondragleave="onDragLeave(event)" ondrop="onDrop(event,'pool')"></div>
+    </div>
+
+    <div class="dd-zones">
+      <div class="dd-zone dd-zone-h" id="dd-healthy" ondragover="onDragOver(event,'healthy')" ondragleave="onDragLeave(event)" ondrop="onDrop(event,'healthy')">
+        <div class="dd-zone-title">🥦 Healthy Foods</div>
+      </div>
+      <div class="dd-zone dd-zone-u" id="dd-unhealthy" ondragover="onDragOver(event,'unhealthy')" ondragleave="onDragLeave(event)" ondrop="onDrop(event,'unhealthy')">
+        <div class="dd-zone-title">🍔 Unhealthy Foods</div>
+      </div>
+    </div>
+
+    <button class="btn-check btn-check-green" onclick="checkDragDrop()">✅ Check My Sorting</button>
+    <div id="ddFeedback" style="margin-top:12px;font-weight:800;font-size:.9rem;display:none;"></div>
+  </div>
+
+  <!-- ── 14. HEALTHY vs UNHEALTHY — WRITE YOUR OWN ── -->
+  <div class="section-card c-poster2 d9">
+    <div class="sec-header">
+      <div class="sec-icon">✍️</div>
+      <div><div class="sec-title">My Food Poster — Write Your Own!</div><div class="sec-sub">Write your own examples in each category!</div></div>
+    </div>
+    <div class="rainbow-line"></div>
+    <div class="instruction">📋 Write <strong>6 examples</strong> in each column using your own ideas. <em>(Her sütuna 6 örnek yaz — kendi düşündüklerin!)</em></div>
+
+    <div class="poster-grid">
+      <div class="poster-col poster-col-h">
+        <div class="poster-col-title">🥦 Healthy Foods</div>
+        <div id="posterHealth"></div>
+      </div>
+      <div class="poster-col poster-col-u">
+        <div class="poster-col-title">🍔 Unhealthy Foods</div>
+        <div id="posterUnhealthy"></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-brand">Created by Teacher Benny 🌼🤓</div>
+  <div class="footer-sub">English Lessons for Young Learners &nbsp;•&nbsp; A2+ Level &nbsp;•&nbsp; Food &amp; Meals Unit</div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif"></div>
+
+<!-- CELEBRATION MODAL -->
+<div class="overlay" id="overlay" onclick="closeModal()"></div>
+<div class="modal" id="modal">
+  <div class="modal-emoji" id="mEmoji">🎉</div>
+  <div class="modal-title" id="mTitle">Amazing!</div>
+  <div class="modal-score" id="mScore"></div>
+  <button class="modal-close" onclick="closeModal()">🌈 Continue!</button>
+</div>
+
+<script>
+// ╔══════════════════════════════════════════╗
+// ║                  DATA                    ║
+// ╚══════════════════════════════════════════╝
+
+const vocabData = [
+  { cat:"☀️ Breakfast", items:[
+    {word:"Toast",emoji:"🍞"},{word:"Bacon",emoji:"🥓"},{word:"Eggs",emoji:"🍳"},
+    {word:"Cereal",emoji:"🥣"},{word:"Pancakes",emoji:"🥞"},{word:"Miso Soup",emoji:"🍜"},
+  ]},
+  { cat:"🌤️ Lunch", items:[
+    {word:"Sandwich",emoji:"🥪"},{word:"Salad",emoji:"🥗"},{word:"Soup",emoji:"🍲"},
+    {word:"Burger",emoji:"🍔"},{word:"Pasta",emoji:"🍝"},
+  ]},
+  { cat:"🌙 Dinner", items:[
+    {word:"Sushi",emoji:"🍣"},{word:"Roast Chicken",emoji:"🍗"},{word:"Curry",emoji:"🍛"},
+    {word:"Steak",emoji:"🥩"},{word:"Ramen",emoji:"🍜"},
+  ]},
+  { cat:"🍿 Snacks", items:[
+    {word:"Crisps",emoji:"🥔"},{word:"Apple",emoji:"🍎"},{word:"Chocolate",emoji:"🍫"},{word:"Biscuits",emoji:"🍪"},
+  ]},
+  { cat:"☕ Drinks", items:[
+    {word:"Tea",emoji:"🍵"},{word:"Green Tea",emoji:"🍃"},{word:"Orange Juice",emoji:"🍊"},{word:"Milk",emoji:"🥛"},
+  ]},
+  { cat:"🍰 Desserts", items:[
+    {word:"Ice Cream",emoji:"🍨"},{word:"Cake",emoji:"🎂"},{word:"Mochi",emoji:"🍡"},{word:"Pudding",emoji:"🍮"},
+  ]},
+];
+
+const mcData = [
+  {q:"What did people in the UK eat for breakfast?",opts:["Sushi and rice","Bacon, eggs and toast","Cereal and mochi","Noodles and fish"],ans:1},
+  {q:"Which is the correct past tense of 'eat'?",opts:["eated","eated","eaten","ate"],ans:3},
+  {q:"'They _______ green tea every morning.' (drink)",opts:["drinked","drinking","drank","drinks"],ans:2},
+  {q:"Which food is a DAIRY product? 🥛",opts:["Apple","Bread","Cheese","Bacon"],ans:2},
+  {q:"Which food is SWEET? 🍬",opts:["Bacon","Miso soup","Ice cream","Sausages"],ans:2},
+  {q:"Which food is SALTY? 🧂",opts:["Cake","Chocolate","Mochi","Bacon"],ans:3},
+  {q:"What did Japanese people drink for breakfast?",opts:["Orange juice","Coffee","Milk","Green tea"],ans:3},
+  {q:"What is the past tense of 'make'?",opts:["maked","maked","made","making"],ans:2},
+  {q:"Which is a HEALTHY food? 🥦",opts:["Crisps","Apple","Chocolate","Burger"],ans:1},
+  {q:"'She _______ a sandwich for lunch.' (prepare → past)",opts:["prepared","prepares","preparing","prepare"],ans:0},
+  {q:"What does 'nutritious' mean?",opts:["Delicious","Very expensive","Good for your health","Very salty"],ans:2},
+  {q:"Which sentence is CORRECT? ✅",opts:["I eated pizza.","I ate pizza.","I eating pizza.","I eat pizza yesterday."],ans:1},
+  {q:"What did people in Japan eat for breakfast?",opts:["Bacon and eggs","Cereal and milk","Rice, miso soup and fish","Pancakes and syrup"],ans:2},
+  {q:"'He _______ to the market this morning.' (go)",opts:["goed","going","goes","went"],ans:3},
+  {q:"Which foods are DAIRY products? 🧀",opts:["Bread and rice","Butter and yogurt","Apples and bananas","Crisps and biscuits"],ans:1},
+];
+
+const wbWordsA = ["ate","drank","cooked","had","was"];
+
+const fillAData = [
+  {sent:"She _______ sushi for dinner last night.",ans:"ate"},
+  {sent:"They _______ green tea every morning in Japan.",ans:"drank"},
+  {sent:"My mum _______ a delicious pasta yesterday.",ans:"cooked"},
+  {sent:"We _______ a Full English Breakfast on Sunday.",ans:"had"},
+  {sent:"The food _______ very tasty and nutritious.",ans:"was"},
+];
+
+const fillBData = [
+  {sent:"Yesterday, I [eat] _______ cereal for breakfast.",ans:"ate",verb:"eat"},
+  {sent:"She [go] _______ to the market on Monday.",ans:"went",verb:"go"},
+  {sent:"He [make] _______ a sandwich for lunch.",ans:"made",verb:"make"},
+  {sent:"We [drink] _______ tea in the morning.",ans:"drank",verb:"drink"},
+  {sent:"She [wash] _______ the vegetables carefully.",ans:"washed",verb:"wash"},
+  {sent:"I [try] _______ sushi for the first time.",ans:"tried",verb:"try"},
+  {sent:"They [have] _______ breakfast at 7 o'clock.",ans:"had",verb:"have"},
+  {sent:"She [cook] _______ pasta for dinner.",ans:"cooked",verb:"cook"},
+];
+
+const readingQsData = [
+  "What is the text mainly about?",
+  "What did people in the UK eat for breakfast?",
+  "What did people in Japan eat for breakfast?",
+  "Which foods from the text are SWEET? Give at least two examples.",
+  "Which foods from the text are SALTY? Give at least two examples.",
+  "Which foods from the text are DAIRY products? Give two examples.",
+  "What did Japanese people drink with breakfast?",
+  "How were the UK and Japanese breakfasts different? Write 2 differences.",
+  "Find THREE verbs in the Simple Past tense from the text and write them.",
+  "Which breakfast do you prefer and why? Write at least 2 sentences.",
+];
+
+const tfData = [
+  {stmt:"People in the UK ate sushi for breakfast.",ans:false},
+  {stmt:"Green tea is a popular drink in Japan. ☕",ans:true},
+  {stmt:"The Full English Breakfast included baked beans.",ans:true},
+  {stmt:"The Japanese breakfast was very heavy and filling.",ans:false},
+  {stmt:"People in Japan ate grilled fish for breakfast.",ans:true},
+  {stmt:"Milk and butter are dairy products.",ans:true},
+  {stmt:"The UK breakfast was light and nutritious.",ans:false},
+  {stmt:"'Cooked' is an irregular verb.",ans:false},
+  {stmt:"Both the UK and Japan had some form of tea with breakfast.",ans:true},
+  {stmt:"The past tense of 'go' is 'goed'.",ans:false},
+];
+
+const ptData = [
+  {verb:"eat",   ans:"ate",    type:"irregular"},
+  {verb:"drink", ans:"drank",  type:"irregular"},
+  {verb:"make",  ans:"made",   type:"irregular"},
+  {verb:"go",    ans:"went",   type:"irregular"},
+  {verb:"have",  ans:"had",    type:"irregular"},
+  {verb:"buy",   ans:"bought", type:"irregular"},
+  {verb:"cook",  ans:"cooked", type:"regular"},
+  {verb:"enjoy", ans:"enjoyed",type:"regular"},
+  {verb:"try",   ans:"tried",  type:"regular"},
+  {verb:"bake",  ans:"baked",  type:"regular"},
+];
+
+const synData = [
+  {left:"delicious",right:"tasty"},
+  {left:"hungry",   right:"starving"},
+  {left:"small",    right:"tiny"},
+  {left:"start",    right:"begin"},
+  {left:"big",      right:"large"},
+  {left:"quick",    right:"fast"},
+  {left:"beautiful",right:"lovely"},
+  {left:"different",right:"various"},
+];
+
+const unsData = [
+  {sc:"STOAT",   ans:"TOAST"},
+  {sc:"LAERCE",  ans:"CEREAL"},
+  {sc:"NOCAB",   ans:"BACON"},
+  {sc:"SSIHU",   ans:"SUSHI"},
+  {sc:"DARBE",   ans:"BREAD"},
+  {sc:"TTBURE",  ans:"BUTTER"},
+  {sc:"LAPEP",   ans:"APPLE"},
+  {sc:"SEHEEC",  ans:"CHEESE"},
+  {sc:"DLAAS",   ans:"SALAD"},
+  {sc:"YRCUR",   ans:"CURRY"},
+];
+
+const menuSectionsData = [
+  {key:"breakfast",title:"☀️ Breakfast",count:3},
+  {key:"lunch",    title:"🌤️ Lunch",count:4},
+  {key:"dinner",   title:"🌙 Dinner",count:4},
+  {key:"snacks",   title:"🍿 Starters & Snacks",count:3},
+  {key:"drinks",   title:"☕ Drinks",count:3},
+  {key:"desserts", title:"🍰 Desserts",count:3},
+];
+
+const ddData = [
+  {food:"Apple",    emoji:"🍎",healthy:true },
+  {food:"Salad",    emoji:"🥗",healthy:true },
+  {food:"Water",    emoji:"💧",healthy:true },
+  {food:"Yogurt",   emoji:"🥛",healthy:true },
+  {food:"Rice",     emoji:"🍚",healthy:true },
+  {food:"Broccoli", emoji:"🥦",healthy:true },
+  {food:"Fish",     emoji:"🐟",healthy:true },
+  {food:"Banana",   emoji:"🍌",healthy:true },
+  {food:"Crisps",   emoji:"🥔",healthy:false},
+  {food:"Chocolate",emoji:"🍫",healthy:false},
+  {food:"Burger",   emoji:"🍔",healthy:false},
+  {food:"Cola",     emoji:"🥤",healthy:false},
+  {food:"Cake",     emoji:"🎂",healthy:false},
+  {food:"Pizza",    emoji:"🍕",healthy:false},
+  {food:"Candy",    emoji:"🍬",healthy:false},
+  {food:"Hot Dog",  emoji:"🌭",healthy:false},
+];
+
+// ╔══════════════════════════════════════════╗
+// ║                SCORING                   ║
+// ╚══════════════════════════════════════════╝
+
+// Scored items: MC(15) + FillA(5) + FillB(8) + TF(10) + PT(10) + SYN(8) + UNS(10) = 66
+const TOTAL = 66;
+let score = 0, answered = 0;
+
+function award(pts, x, y){
+  score += pts; answered++;
+  updateScore();
+  spawnToast(pts, x, y);
+}
+function skip(){
+  answered++;
+  updateScore();
+}
+function updateScore(){
+  document.getElementById('scoreVal').textContent = score + ' pts';
+  const pct = Math.round((answered / TOTAL) * 100);
+  document.getElementById('progFill').style.width = Math.min(pct,100) + '%';
+  document.getElementById('progLabel').textContent = Math.min(pct,100) + '% Complete';
+  if(answered >= TOTAL) setTimeout(showModal, 800);
+}
+function spawnToast(pts, x, y){
+  const t = document.createElement('div');
+  t.className = 'pts-toast';
+  t.textContent = '+' + pts + '⭐';
+  t.style.left = (x || window.innerWidth/2 - 30) + 'px';
+  t.style.top  = (y || 200) + 'px';
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 1500);
+}
+
+// ╔══════════════════════════════════════════╗
+// ║            WEB SPEECH API                ║
+// ╚══════════════════════════════════════════╝
+
+let voices = [];
+if(window.speechSynthesis){
+  window.speechSynthesis.onvoiceschanged = () => { voices = window.speechSynthesis.getVoices(); };
+  setTimeout(() => { voices = window.speechSynthesis.getVoices(); }, 300);
+}
+function speak(word){
+  if(!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(word);
+  u.lang = 'en-US'; u.rate = 1.0;
+  const fem = voices.find(v => v.lang.startsWith('en') && (
+    v.name.includes('Female')||v.name.includes('Samantha')||v.name.includes('Karen')||
+    v.name.includes('Victoria')||v.name.includes('Susan')||v.name.includes('Zira')||
+    v.name.includes('Google US English')
+  ));
+  if(fem) u.voice = fem;
+  window.speechSynthesis.speak(u);
+}
+
+// ╔══════════════════════════════════════════╗
+// ║           BUILD: VOCABULARY              ║
+// ╚══════════════════════════════════════════╝
+
+function buildVocab(){
+  const c = document.getElementById('vocabContainer');
+  vocabData.forEach((cat,ci) => {
+    if(ci>0) c.innerHTML += '<hr class="vocab-divider">';
+    c.innerHTML += `<div class="vocab-cat-title">${cat.cat}</div><div class="vocab-grid" id="vg-${ci}"></div>`;
+    setTimeout(() => {
+      const g = document.getElementById('vg-'+ci);
+      if(!g) return;
+      cat.items.forEach(item => {
+        g.innerHTML += `
+          <div class="vocab-card">
+            <div class="vocab-emoji-box">${item.emoji}</div>
+            <div class="vocab-word">${item.word}</div>
+            <div class="vocab-cat">${cat.cat.replace(/[^\w\s]/g,'').trim()}</div>
+            <button class="btn-speak" onclick="speak('${item.word}')">🔊 Listen</button>
+          </div>`;
+      });
+    },0);
+  });
+}
+
+// ╔══════════════════════════════════════════╗
+// ║           BUILD: READING QS              ║
+// ╚══════════════════════════════════════════╝
+
+function buildReadingQs(){
+  const c = document.getElementById('readingQsContainer');
+  readingQsData.forEach((q,i) => {
+    const rows = (i>=3 && i<=7) ? 3 : 2;
+    c.innerHTML += `
+      <div class="read-q">
+        <div class="read-q-text">${i+1}. ${q}</div>
+        <textarea class="read-ans" id="rq-${i}" rows="${rows}" placeholder="Write your answer here…" oninput="saveAuto()"></textarea>
+      </div>`;
+  });
+}
+
+// ╔══════════════════════════════════════════╗
+// ║           BUILD: MULTIPLE CHOICE         ║
+// ╚══════════════════════════════════════════╝
+
+function buildMC(){
+  const c = document.getElementById('mcContainer');
+  mcData.forEach((q,i) => {
+    const opts = q.opts.map((o,j) =>
+      `<button class="mc-opt" id="mc-opt-${i}-${j}" onclick="answerMC(${i},${j},this)">${o}</button>`
+    ).join('');
+    c.innerHTML += `
+      <div class="mc-card" id="mc-${i}">
+        <div class="mc-num">Question ${i+1} of ${mcData.length}</div>
+        <div class="mc-q">${q.q}</div>
+        <div class="mc-opts">${opts}</div>
+        <div class="mc-fb" id="mc-fb-${i}"></div>
+      </div>`;
+  });
+}
+
+function answerMC(qi, chosen, btn){
+  const card = document.getElementById('mc-'+qi);
+  if(card.classList.contains('ok')||card.classList.contains('bad')) return;
+  const opts = card.querySelectorAll('.mc-opt');
+  opts.forEach(o => o.disabled = true);
+  const fb = document.getElementById('mc-fb-'+qi);
+  const rect = btn.getBoundingClientRect();
+  if(chosen === mcData[qi].ans){
+    btn.classList.add('opt-ok'); card.classList.add('ok');
+    fb.textContent='✅ Correct! Great job! 🌟'; fb.className='mc-fb show fb-ok';
+    award(10,rect.left,rect.top);
+  } else {
+    btn.classList.add('opt-bad');
+    document.getElementById(`mc-opt-${qi}-${mcData[qi].ans}`).classList.add('opt-ok');
+    card.classList.add('bad');
+    fb.textContent='❌ Not quite! Correct: '+mcData[qi].opts[mcData[qi].ans]; fb.className='mc-fb show fb-bad';
+    skip();
+  }
+  saveAuto();
+}
+
+// ╔══════════════════════════════════════════╗
+// ║           BUILD: FILL IN GAPS            ║
+// ╚══════════════════════════════════════════╝
+
+function buildFill(){
+  const wb = document.getElementById('wordBankA');
+  wbWordsA.forEach(w => { wb.innerHTML += `<span class="wb-word">${w}</span>`; });
+
+  const fa = document.getElementById('fillAContainer');
+  fillAData.forEach((item,i) => {
+    const p = item.sent.split('_______');
+    fa.innerHTML += `
+      <div class="fill-sent">
+        ${p[0] ? `<span>${p[0]}</span>` : ''}
+        <input type="text" class="fill-inp" id="fa-${i}" placeholder="______" oninput="saveAuto()">
+        ${p[1] ? `<span>${p[1]}</span>` : ''}
+      </div>`;
+  });
+
+  const fb = document.getElementById('fillBContainer');
+  fillBData.forEach((item,i) => {
+    const p = item.sent.split('_______');
+    fb.innerHTML += `
+      <div class="fill-sent">
+        ${p[0] ? `<span>${p[0]}</span>` : ''}
+        <input type="text" class="fill-inp" id="fb-${i}" placeholder="______" oninput="saveAuto()">
+        ${p[1] ? `<span>${p[1]}</span>` : ''}
+      </div>`;
+  });
+}
+
+function checkFillA(){
+  fillAData.forEach((item,i) => {
+    const el = document.getElementById('fa-'+i);
+    if(el.disabled) return;
+    el.disabled = true;
+    if(el.value.trim().toLowerCase()===item.ans.toLowerCase()){
+      el.classList.add('inp-ok'); award(10,400,400);
+    } else { el.classList.add('inp-bad'); skip(); }
+  });
+  saveAuto();
+}
+
+function checkFillB(){
+  fillBData.forEach((item,i) => {
+    const el = document.getElementById('fb-'+i);
+    if(el.disabled) return;
+    el.disabled = true;
+    if(el.value.trim().toLowerCase()===item.ans.toLowerCase()){
+      el.classList.add('inp-ok'); award(10,400,400);
+    } else { el.classList.add('inp-bad'); skip(); }
+  });
+  saveAuto();
+}
+
+// ╔══════════════════════════════════════════╗
+// ║           BUILD: TRUE / FALSE            ║
+// ╚══════════════════════════════════════════╝
+
+function buildTF(){
+  const c = document.getElementById('tfContainer');
+  tfData.forEach((item,i) => {
+    c.innerHTML += `
+      <div class="tf-card" id="tf-${i}">
+        <div class="tf-num">Statement ${i+1} of ${tfData.length}</div>
+        <div class="tf-stmt">${item.stmt}</div>
+        <div class="tf-btns">
+          <button class="tf-btn tf-t" onclick="answerTF(${i},true,this)">✅ True</button>
+          <button class="tf-btn tf-f" onclick="answerTF(${i},false,this)">❌ False</button>
+        </div>
+        <div class="tf-fb" id="tf-fb-${i}"></div>
+      </div>`;
+  });
+}
+
+function answerTF(i, chosen, btn){
+  const card = document.getElementById('tf-'+i);
+  if(card.classList.contains('ok')||card.classList.contains('bad')) return;
+  const btns = card.querySelectorAll('.tf-btn');
+  btns.forEach(b => b.disabled = true);
+  const fb = document.getElementById('tf-fb-'+i);
+  const rect = btn.getBoundingClientRect();
+  const correct = tfData[i].ans;
+  if(chosen===correct){
+    btn.classList.add('opt-ok'); card.classList.add('ok');
+    fb.textContent='✅ Correct! 🌟'; fb.className='tf-fb show fb-ok';
+    award(10,rect.left,rect.top);
+  } else {
+    btn.classList.add('opt-bad');
+    btns[correct?0:1].classList.add('opt-ok');
+    card.classList.add('bad');
+    fb.textContent='❌ Correct answer: '+(correct?'True ✅':'False ❌'); fb.className='tf-fb show fb-bad';
+    skip();
+  }
+  saveAuto();
+}
+
+// ╔══════════════════════════════════════════╗
+// ║         BUILD: SIMPLE PAST               ║
+// ╚══════════════════════════════════════════╝
+
+function buildPastTense(){
+  const c = document.getElementById('ptContainer');
+  ptData.forEach((item,i) => {
+    c.innerHTML += `
+      <div class="pt-item">
+        <span class="pt-verb">${item.verb}</span>
+        <span class="pt-arrow">→</span>
+        <input type="text" class="pt-inp" id="pt-${i}" placeholder="______" oninput="saveAuto()">
+        <span class="pt-type ${item.type==='irregular'?'pt-irregular':'pt-regular'}">${item.type==='irregular'?'⚠️ Irreg.':'✅ Reg.'}</span>
+      </div>`;
+  });
+}
+
+function checkPastTense(){
+  ptData.forEach((item,i) => {
+    const el = document.getElementById('pt-'+i);
+    if(el.disabled) return;
+    el.disabled = true;
+    if(el.value.trim().toLowerCase()===item.ans.toLowerCase()){
+      el.classList.add('inp-ok'); award(10,400,400);
+    } else { el.classList.add('inp-bad'); skip(); }
+  });
+  saveAuto();
+}
+
+// ╔══════════════════════════════════════════╗
+// ║           BUILD: SYNONYM MATCH           ║
+// ╚══════════════════════════════════════════╝
+
+// Shuffle the right column; each right item stores its pair index
+let synRightOrder = synData.map((_,i) => i);
+function shuffleArr(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+synRightOrder = shuffleArr([...synRightOrder]);
+
+let synLeftSelected = null;
+const synWrongAttempted = new Set();
+let synMatchedCount = 0;
+
+function buildSynonyms(){
+  const L = document.getElementById('synLeft');
+  const R = document.getElementById('synRight');
+  synData.forEach((item,i) => {
+    L.innerHTML += `<div class="syn-word syn-left" id="syn-L-${i}" onclick="clickSynLeft(${i})">${item.left}</div>`;
+  });
+  synRightOrder.forEach((pairIdx,ri) => {
+    R.innerHTML += `<div class="syn-word syn-right" id="syn-R-${ri}" onclick="clickSynRight(${pairIdx},${ri})">${synData[pairIdx].right}</div>`;
+  });
+}
+
+function clickSynLeft(i){
+  const el = document.getElementById('syn-L-'+i);
+  if(el.classList.contains('matched')) return;
+  if(synLeftSelected !== null){
+    document.getElementById('syn-L-'+synLeftSelected).classList.remove('selected');
+  }
+  if(synLeftSelected === i){ synLeftSelected = null; return; }
+  synLeftSelected = i;
+  el.classList.add('selected');
+}
+
+function clickSynRight(pairIdx, ri){
+  const el = document.getElementById('syn-R-'+ri);
+  if(el.classList.contains('matched')) return;
+  if(synLeftSelected === null) return;
+  const leftEl = document.getElementById('syn-L-'+synLeftSelected);
+  if(synLeftSelected === pairIdx){
+    leftEl.classList.remove('selected'); leftEl.classList.add('matched');
+    el.classList.add('matched');
+    award(10,400,350);
+    synMatchedCount++;
+    synLeftSelected = null;
+    if(synMatchedCount===synData.length){
+      document.getElementById('synResult').style.display='block';
+    }
+  } else {
+    leftEl.classList.add('wrong'); el.classList.add('wrong');
+    setTimeout(()=>{ leftEl.classList.remove('wrong','selected'); el.classList.remove('wrong'); synLeftSelected=null; },600);
+    if(!synWrongAttempted.has(synLeftSelected)){
+      synWrongAttempted.add(synLeftSelected); skip();
+    }
+  }
+  saveAuto();
+}
+
+// ╔══════════════════════════════════════════╗
+// ║           BUILD: UNSCRAMBLE              ║
+// ╚══════════════════════════════════════════╝
+
+function buildUnscramble(){
+  const c = document.getElementById('unsContainer');
+  unsData.forEach((item,i) => {
+    c.innerHTML += `
+      <div class="uns-row">
+        <span class="uns-scram">${item.sc}</span>
+        <span class="uns-arrow">→</span>
+        <input type="text" class="uns-inp" id="uns-${i}" placeholder="______" oninput="saveAuto()">
+      </div>`;
+  });
+}
+
+function checkUnscramble(){
+  unsData.forEach((item,i) => {
+    const el = document.getElementById('uns-'+i);
+    if(el.disabled) return;
+    el.disabled = true;
+    if(el.value.trim().toUpperCase()===item.ans){
+      el.classList.add('inp-ok'); award(10,400,400);
+    } else { el.classList.add('inp-bad'); skip(); }
+  });
+  saveAuto();
+}
+
+// ╔══════════════════════════════════════════╗
+// ║        BUILD: RESTAURANT MENU            ║
+// ╚══════════════════════════════════════════╝
+
+function buildMenuForm(){
+  const c = document.getElementById('menuSections');
+  menuSectionsData.forEach(sec => {
+    let rows = '';
+    for(let i=0;i<sec.count;i++){
+      rows += `
+        <div class="menu-item-row">
+          <div class="menu-item-name"><input class="menu-input" id="m-${sec.key}-name-${i}" placeholder="Item name…" oninput="saveAuto()"></div>
+          <div class="menu-item-price"><input class="menu-input" id="m-${sec.key}-price-${i}" placeholder="Price" oninput="saveAuto()"></div>
+        </div>`;
+    }
+    c.innerHTML += `<div class="menu-sec-title">${sec.title}</div>${rows}`;
+  });
+}
+
+function previewMenu(){
+  const name  = document.getElementById('m-name').value  || 'My Restaurant 🍽️';
+  const addr  = document.getElementById('m-addr').value  || '123 Food Street';
+  const phone = document.getElementById('m-phone').value || '000-000-0000';
+
+  let html = `
+    <div class="menu-preview-name">${name}</div>
+    <div class="menu-preview-info">📍 ${addr} &nbsp;|&nbsp; 📞 ${phone}</div>`;
+
+  menuSectionsData.forEach(sec => {
+    let itemsHtml = '';
+    for(let i=0;i<sec.count;i++){
+      const n = (document.getElementById(`m-${sec.key}-name-${i}`)||{}).value||'';
+      const p = (document.getElementById(`m-${sec.key}-price-${i}`)||{}).value||'';
+      if(n) itemsHtml += `<div class="menu-preview-item"><span>${n}</span><span class="menu-preview-price">${p||'—'}</span></div>`;
+    }
+    if(itemsHtml) html += `<div class="menu-preview-sec-title">${sec.title}</div>${itemsHtml}`;
+  });
+
+  const preview = document.getElementById('menuPreview');
+  preview.innerHTML = html;
+  preview.classList.add('show');
+  preview.scrollIntoView({behavior:'smooth',block:'start'});
+  showNotif('🍽️ Your menu looks delicious!','n-ok');
+}
+
+// ╔══════════════════════════════════════════╗
+// ║         BUILD: POSTER WRITE              ║
+// ╚══════════════════════════════════════════╝
+
+function buildPoster(){
+  const h = document.getElementById('posterHealth');
+  const u = document.getElementById('posterUnhealthy');
+  for(let i=0;i<6;i++){
+    h.innerHTML += `<div class="poster-row"><span class="poster-num">${i+1}.</span><input class="poster-inp" id="ph-${i}" placeholder="e.g. Salad 🥗" oninput="saveAuto()"></div>`;
+    u.innerHTML += `<div class="poster-row"><span class="poster-num">${i+1}.</span><input class="poster-inp" id="pu-${i}" placeholder="e.g. Crisps 🥔" oninput="saveAuto()"></div>`;
+  }
+}
+
+// ╔══════════════════════════════════════════╗
+// ║           DRAG AND DROP                  ║
+// ╚══════════════════════════════════════════╝
+
+// State: 'pool', 'healthy', 'unhealthy'
+const ddState = {};
+ddData.forEach((_,i) => ddState[i] = 'pool');
+let ddChecked = false;
+
+function renderDD(){
+  const pool    = document.getElementById('dd-pool');
+  const healthy = document.getElementById('dd-healthy');
+  const unhealthy = document.getElementById('dd-unhealthy');
+  
+  // Clear cards (keep zone titles)
+  pool.innerHTML = '';
+  // Remove all cards from zones but keep zone-title divs
+  healthy.querySelectorAll('.dd-card').forEach(c=>c.remove());
+  unhealthy.querySelectorAll('.dd-card').forEach(c=>c.remove());
+
+  Object.entries(ddState).forEach(([idx,zone]) => {
+    const d = ddData[parseInt(idx)];
+    const card = document.createElement('div');
+    card.className = 'dd-card';
+    card.draggable = true;
+    card.innerHTML = `${d.emoji} ${d.food}`;
+    if(ddChecked){
+      const correct = (zone==='healthy')===d.healthy && zone!=='pool';
+      if(zone!=='pool') card.classList.add(correct?'dd-correct':'dd-wrong');
+    }
+    card.addEventListener('dragstart',e => { e.dataTransfer.setData('cardIdx',idx.toString()); });
+    if(zone==='pool') pool.appendChild(card);
+    else if(zone==='healthy') healthy.appendChild(card);
+    else unhealthy.appendChild(card);
+  });
+}
+
+function onDragOver(e, zone){
+  e.preventDefault();
+  const el = zone==='pool' ? document.getElementById('dd-pool').parentElement : document.getElementById('dd-'+zone);
+  el.classList.add('drag-over');
+}
+function onDragLeave(e){
+  e.currentTarget.classList.remove('drag-over');
+}
+function onDrop(e, zone){
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  const idx = e.dataTransfer.getData('cardIdx');
+  if(idx==='') return;
+  ddState[parseInt(idx)] = zone;
+  ddChecked = false;
+  renderDD();
+  saveAuto();
+}
+
+function checkDragDrop(){
+  ddChecked = true;
+  let correct = 0;
+  Object.entries(ddState).forEach(([idx,zone]) => {
+    if(zone==='pool') return;
+    const d = ddData[parseInt(idx)];
+    if((zone==='healthy')===d.healthy) correct++;
+  });
+  const total = Object.values(ddState).filter(z=>z!=='pool').length;
+  const fb = document.getElementById('ddFeedback');
+  fb.style.display = 'block';
+  if(correct === ddData.length){
+    fb.style.color = 'var(--green)';
+    fb.textContent = `🎉 Perfect! All ${ddData.length} foods sorted correctly! Amazing!`;
+    showNotif('🥦 Perfect sorting! 🎉','n-ok');
+  } else {
+    fb.style.color = 'var(--orange)';
+    fb.textContent = `You sorted ${total} foods and got ${correct} correct! Try moving the wrong ones. 💪`;
+  }
+  renderDD();
+  saveAuto();
+}
+
+// ╔══════════════════════════════════════════╗
+// ║          SAVE / LOAD / RESET             ║
+// ╚══════════════════════════════════════════╝
+
+function saveAuto(){
+  try{
+    const s = {score,answered,ddState:JSON.parse(JSON.stringify(ddState)),ddChecked};
+    for(let i=1;i<=6;i++){const el=document.getElementById('wu'+i);if(el)s['wu'+i]=el.value;}
+    readingQsData.forEach((_,i)=>{const el=document.getElementById('rq-'+i);if(el)s['rq'+i]=el.value;});
+    fillAData.forEach((_,i)=>{const el=document.getElementById('fa-'+i);if(!el)return;s['fa'+i]={v:el.value,d:el.disabled,ok:el.classList.contains('inp-ok'),bad:el.classList.contains('inp-bad')};});
+    fillBData.forEach((_,i)=>{const el=document.getElementById('fb-'+i);if(!el)return;s['fb'+i]={v:el.value,d:el.disabled,ok:el.classList.contains('inp-ok'),bad:el.classList.contains('inp-bad')};});
+    ptData.forEach((_,i)=>{const el=document.getElementById('pt-'+i);if(!el)return;s['pt'+i]={v:el.value,d:el.disabled,ok:el.classList.contains('inp-ok'),bad:el.classList.contains('inp-bad')};});
+    unsData.forEach((_,i)=>{const el=document.getElementById('uns-'+i);if(!el)return;s['uns'+i]={v:el.value,d:el.disabled,ok:el.classList.contains('inp-ok'),bad:el.classList.contains('inp-bad')};});
+    mcData.forEach((_,i)=>{
+      const card=document.getElementById('mc-'+i);if(!card)return;
+      const fb=document.getElementById('mc-fb-'+i);
+      s['mc'+i]={ok:card.classList.contains('ok'),bad:card.classList.contains('bad'),fbt:fb?fb.textContent:'',fbc:fb?fb.className:''};
+      mcData[i].opts.forEach((_,j)=>{const o=document.getElementById(`mc-opt-${i}-${j}`);if(o)s[`mco${i}_${j}`]={ok:o.classList.contains('opt-ok'),bad:o.classList.contains('opt-bad'),d:o.disabled};});
+    });
+    tfData.forEach((_,i)=>{
+      const card=document.getElementById('tf-'+i);if(!card)return;
+      const fb=document.getElementById('tf-fb-'+i);
+      s['tf'+i]={ok:card.classList.contains('ok'),bad:card.classList.contains('bad'),fbt:fb?fb.textContent:'',fbc:fb?fb.className:''};
+    });
+    s.synMatched=[]; synData.forEach((_,i)=>{const el=document.getElementById('syn-L-'+i);if(el&&el.classList.contains('matched'))s.synMatched.push(i);});
+    s.synRightMatched=[]; synRightOrder.forEach((_,ri)=>{const el=document.getElementById('syn-R-'+ri);if(el&&el.classList.contains('matched'))s.synRightMatched.push(ri);});
+    s.synMatchedCount=synMatchedCount; s.synWrongAttempted=[...synWrongAttempted]; s.synLeftSelected=synLeftSelected;
+    // Menu
+    ['name','addr','phone'].forEach(k=>{const el=document.getElementById('m-'+k);if(el)s['m-'+k]=el.value;});
+    menuSectionsData.forEach(sec=>{for(let i=0;i<sec.count;i++){['name','price'].forEach(t=>{const el=document.getElementById(`m-${sec.key}-${t}-${i}`);if(el)s[`m-${sec.key}-${t}-${i}`]=el.value;});};});
+    // Poster
+    for(let i=0;i<6;i++){const ph=document.getElementById('ph-'+i);const pu=document.getElementById('pu-'+i);if(ph)s['ph'+i]=ph.value;if(pu)s['pu'+i]=pu.value;}
+    localStorage.setItem('lal_eng_v1',JSON.stringify(s));
+  }catch(e){}
+}
+
+function loadProgress(){
+  try{
+    const raw=localStorage.getItem('lal_eng_v1');if(!raw)return;
+    const s=JSON.parse(raw);
+    score=s.score||0; answered=s.answered||0; updateScore();
+    for(let i=1;i<=6;i++){const el=document.getElementById('wu'+i);if(el&&s['wu'+i]!==undefined)el.value=s['wu'+i];}
+    readingQsData.forEach((_,i)=>{const el=document.getElementById('rq-'+i);if(el&&s['rq'+i]!==undefined)el.value=s['rq'+i];});
+    const restoreInp=(pre,cnt,stk)=>{for(let i=0;i<cnt;i++){const d=s[stk+i];if(!d)continue;const el=document.getElementById(pre+i);if(!el)continue;el.value=d.v;if(d.d)el.disabled=true;if(d.ok)el.classList.add('inp-ok');if(d.bad)el.classList.add('inp-bad');}};
+    restoreInp('fa-',fillAData.length,'fa');
+    restoreInp('fb-',fillBData.length,'fb');
+    restoreInp('pt-',ptData.length,'pt');
+    restoreInp('uns-',unsData.length,'uns');
+    mcData.forEach((_,i)=>{
+      const d=s['mc'+i];if(!d)return;
+      const card=document.getElementById('mc-'+i);if(!card)return;
+      if(d.ok)card.classList.add('ok');if(d.bad)card.classList.add('bad');
+      const fb=document.getElementById('mc-fb-'+i);if(fb&&d.fbt){fb.textContent=d.fbt;fb.className=d.fbc;}
+      mcData[i].opts.forEach((_,j)=>{const od=s[`mco${i}_${j}`];if(!od)return;const o=document.getElementById(`mc-opt-${i}-${j}`);if(!o)return;if(od.ok)o.classList.add('opt-ok');if(od.bad)o.classList.add('opt-bad');if(od.d)o.disabled=true;});
+    });
+    tfData.forEach((_,i)=>{
+      const d=s['tf'+i];if(!d)return;
+      const card=document.getElementById('tf-'+i);if(!card)return;
+      if(d.ok)card.classList.add('ok');if(d.bad)card.classList.add('bad');
+      const fb=document.getElementById('tf-fb-'+i);if(fb&&d.fbt){fb.textContent=d.fbt;fb.className=d.fbc;}
+      if(d.ok||d.bad)card.querySelectorAll('.tf-btn').forEach(b=>b.disabled=true);
+    });
+    // Synonym restore
+    if(s.synMatched){s.synMatched.forEach(i=>{const el=document.getElementById('syn-L-'+i);if(el){el.classList.remove('selected');el.classList.add('matched');}});}
+    if(s.synRightMatched){s.synRightMatched.forEach(ri=>{const el=document.getElementById('syn-R-'+ri);if(el){el.classList.remove('selected');el.classList.add('matched');}});}
+    synMatchedCount=s.synMatchedCount||0;
+    if(s.synWrongAttempted)s.synWrongAttempted.forEach(i=>synWrongAttempted.add(i));
+    if(synMatchedCount===synData.length){const sr=document.getElementById('synResult');if(sr)sr.style.display='block';}
+    // DnD restore
+    if(s.ddState){Object.assign(ddState,s.ddState);ddChecked=s.ddChecked||false;renderDD();}
+    // Menu
+    ['name','addr','phone'].forEach(k=>{const el=document.getElementById('m-'+k);if(el&&s['m-'+k]!==undefined)el.value=s['m-'+k];});
+    menuSectionsData.forEach(sec=>{for(let i=0;i<sec.count;i++){['name','price'].forEach(t=>{const el=document.getElementById(`m-${sec.key}-${t}-${i}`);if(el&&s[`m-${sec.key}-${t}-${i}`]!==undefined)el.value=s[`m-${sec.key}-${t}-${i}`];});};});
+    // Poster
+    for(let i=0;i<6;i++){const ph=document.getElementById('ph-'+i);const pu=document.getElementById('pu-'+i);if(ph&&s['ph'+i]!==undefined)ph.value=s['ph'+i];if(pu&&s['pu'+i]!==undefined)pu.value=s['pu'+i];}
+    if(s.ddChecked){const fb=document.getElementById('ddFeedback');if(fb){const correct=Object.entries(ddState).filter(([idx,zone])=>zone!=='pool'&&(zone==='healthy')===ddData[parseInt(idx)].healthy).length;const total=Object.values(ddState).filter(z=>z!=='pool').length;fb.style.display='block';fb.style.color=correct===ddData.length?'var(--green)':'var(--orange)';fb.textContent=correct===ddData.length?`🎉 Perfect! All ${ddData.length} foods sorted correctly!`:`You sorted ${total} foods and got ${correct} correct!`;}}
+  }catch(e){}
+}
+
+function saveProgress(){
+  saveAuto();
+  showNotif('✅ Progress saved! 💾','n-ok');
+}
+
+function confirmReset(){
+  if(confirm('⚠️ Reset everything?\nAll your answers will be deleted!\n(Tüm cevaplar silinecek — emin misin?)')){
+    localStorage.removeItem('lal_eng_v1');
+    location.reload();
+  }
+}
+
+// ╔══════════════════════════════════════════╗
+// ║          MODAL / NOTIFICATION            ║
+// ╚══════════════════════════════════════════╝
+
+function showModal(){
+  const pct = Math.round((score/(TOTAL*10))*100);
+  let emoji='🎉', title='Well Done!';
+  if(pct>=90){emoji='🏆';title='Outstanding!';}
+  else if(pct>=70){emoji='🌟';title='Great Job!';}
+  else if(pct>=50){emoji='👍';title='Good Effort!';}
+  else{emoji='💪';title='Keep Practising!';}
+  document.getElementById('mEmoji').textContent=emoji;
+  document.getElementById('mTitle').textContent=title;
+  document.getElementById('mScore').textContent=`You scored ${score} / ${TOTAL*10} points (${pct}%)`;
+  document.getElementById('modal').classList.add('show');
+  document.getElementById('overlay').classList.add('show');
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('show');
+  document.getElementById('overlay').classList.remove('show');
+}
+function showNotif(msg,cls){
+  const n=document.getElementById('notif');
+  n.textContent=msg;n.className='notif '+cls+' show';
+  setTimeout(()=>n.className='notif',2800);
+}
+
+// ╔══════════════════════════════════════════╗
+// ║                  INIT                    ║
+// ╚══════════════════════════════════════════╝
+
+window.onload = () => {
+  buildVocab();
+  buildReadingQs();
+  buildMC();
+  buildFill();
+  buildTF();
+  buildPastTense();
+  buildSynonyms();
+  buildUnscramble();
+  buildMenuForm();
+  buildPoster();
+  renderDD();
+  if(window.speechSynthesis){ voices = window.speechSynthesis.getVoices(); }
+  setTimeout(loadProgress, 100);
+};
+</script>
+</body>
+</html>
